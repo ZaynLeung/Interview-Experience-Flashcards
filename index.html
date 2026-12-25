@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按主题复习面试题，先回想，再核对参考答案与来源。">
+  <title>面试闪卡 · 面试经验</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="cards.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="11" height="14" rx="2"/><path d="M9 8h3m-3 3h3m-2 10h7a2 2 0 0 0 2-2V9"/></svg></span>
+        面试经验<span class="brand-divider" aria-hidden="true"></span><span class="brand-section">闪卡</span>
+      </a>
+      <nav aria-label="网站导航">
+        <a class="resource-link" href="resources.html">备考资料 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span> 主动回忆练习</p>
+        <h1 id="page-title">面试<span>闪卡</span></h1>
+        <p class="lede">具身智能专业模拟题。选一个主题，试着用自己的话回答，再翻开卡片核对；并非企业原题。</p>
+      </div>
+      <section class="progress-panel" aria-labelledby="progress-title">
+        <div class="progress-top">
+          <h2 id="progress-title">我的掌握进度</h2>
+          <span id="progress-count" class="progress-count">0 / 0</span>
+        </div>
+        <progress id="mastery-progress" max="1" value="0" aria-labelledby="progress-title" aria-describedby="progress-count"></progress>
+        <p id="storage-note">标记「已掌握」后，进度保存在当前浏览器。</p>
+      </section>
+    </section>
+
+    <noscript><p class="notice">请启用 JavaScript 后使用面试闪卡。</p></noscript>
+    <div id="study-layout" class="study-layout" hidden>
+      <aside class="filters" aria-labelledby="filter-title">
+        <h2 id="filter-title">找题练习</h2>
+        <label for="card-search">搜索闪卡</label>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          <input type="search" id="card-search" placeholder="输入关键词" maxlength="160" autocomplete="off">
+        </div>
+        <h3 id="topics-title">按主题筛选</h3>
+        <div id="topic-filters" class="topic-filters" role="group" aria-labelledby="topics-title"></div>
+        <p id="match-count" class="match-count"></p>
+      </aside>
+
+      <section class="study" aria-label="闪卡练习区">
+        <article id="flashcard" class="flashcard" aria-labelledby="card-question" hidden>
+          <div class="card-top">
+            <span id="card-topic" class="topic-tag"></span>
+            <span id="card-position" class="card-position"></span>
+          </div>
+          <div class="card-prompt">
+            <p class="card-label"><span aria-hidden="true">✦</span> 面试问题</p>
+            <h2 id="card-question" class="question-text"></h2>
+          </div>
+
+          <div class="card-actions">
+            <button id="reveal-answer" class="button button-primary" type="button" aria-controls="answer-panel" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12s3.5-5 9-5 9 5 9 5-3.5 5-9 5-9-5-9-5Z"/><circle cx="12" cy="12" r="2"/></svg>
+              <span id="reveal-label">查看答案</span>
+            </button>
+            <button id="toggle-mastered" class="button button-secondary" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg>
+              已掌握
+            </button>
+          </div>
+
+          <section id="answer-panel" class="answer-panel" aria-labelledby="answer-title" hidden>
+            <h3 id="answer-title">参考答案</h3>
+            <p id="card-answer" class="card-copy"></p>
+            <div id="followup-panel" class="followup-panel" hidden>
+              <h3>延伸追问</h3>
+              <p id="card-followup" class="card-copy"></p>
+            </div>
+          </section>
+
+          <p id="source-row" class="source-row" hidden>
+            <span>技术参考</span>
+            <a id="card-source" target="_blank" rel="noopener noreferrer" hidden></a>
+            <span id="source-title" hidden></span>
+          </p>
+        </article>
+
+        <div id="card-navigation" class="card-navigation" role="group" aria-label="切换闪卡" hidden>
+          <button id="previous-card" class="button button-nav" type="button"><span aria-hidden="true">←</span> 上一张</button>
+          <p class="shortcut-hint"><kbd>←</kbd><kbd>→</kbd> 切换 <span aria-hidden="true">·</span> <kbd>空格</kbd> 翻卡</p>
+          <button id="next-card" class="button button-nav" type="button">下一张 <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">✦</span>
+          <h2 id="empty-title"></h2>
+          <p id="empty-detail"></p>
+          <button id="reset-filters" class="button button-secondary" type="button" hidden>清除筛选</button>
+          <a id="empty-resources" href="resources.html" hidden>去看备考资料</a>
+        </div>
+        <p id="study-status" class="sr-only" role="status" aria-atomic="true"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer wrap">面试经验 <span aria-hidden="true">/</span> 闪卡练习</footer>
+</body>
+</html>
