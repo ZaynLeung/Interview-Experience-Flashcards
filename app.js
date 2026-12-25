@@ -169,6 +169,8 @@
   }
 
   const topics = [...new Set(cards.map((card) => card.topic))];
+  const initialTopic = new URLSearchParams(window.location.search).get('topic');
+  if (topics.includes(initialTopic)) selectedTopic = initialTopic;
   topics.sort((a, b) => a.localeCompare(b, 'zh-CN'));
   for (const topic of [null, ...topics]) {
     const button = document.createElement('button');
